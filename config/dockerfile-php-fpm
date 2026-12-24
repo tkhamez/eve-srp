@@ -1,8 +1,15 @@
 ARG PHP_MAJOR_VERSION=8.5
 FROM php:${PHP_MAJOR_VERSION}-fpm-alpine
 
-RUN apk update && apk add gmp-dev libpq-dev
-RUN docker-php-ext-install pdo_mysql pdo_pgsql gmp
+# oniguruma-dev is for mbstring
+RUN apk update && apk add gmp-dev libpq-dev oniguruma-dev
+
+RUN if [ "$(printf '%s\n' "${PHP_VERSION}" "8.6.0" | sort -V | head -n1)" = "8.6.0" ]; then \
+    # PHP >= 8.6.0 \
+    docker-php-ext-install pdo_mysql pdo_pgsql gmp mbstring; \
+else \
+    docker-php-ext-install pdo_mysql pdo_pgsql gmp; \
+fi
 
 COPY --from=composer:2.11 /usr/bin/composer /usr/bin/composer
 ENV COMPOSER_HOME /app/.composer
