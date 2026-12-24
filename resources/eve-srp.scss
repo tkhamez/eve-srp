@@ -1,4 +1,4 @@
-@import '~@selectize/selectize/dist/css/selectize.bootstrap5.css';
+@import '~tom-select/dist/css/tom-select.bootstrap5.css';
 @import "~bootstrap-icons/font/bootstrap-icons.css";
 @import "~bootstrap/dist/css/bootstrap.css";
 
@@ -134,11 +134,28 @@ a {
     }
 }
 
-.selectize-control {
-    .selectize-input {
-        background-color: var(--srp-bg-colour-2);
+.ts-wrapper {
+    .ts-control {
         input {
             color: var(--srp-text-colour);
+            &::placeholder {
+                color: var(--srp-text-colour2);
+            }
+        }
+    }
+
+    // selected elements
+    &.multi .ts-control > div {
+        color: var(--srp-text-colour);
+        background: var(--srp-bg-colour);
+    }
+
+    .ts-dropdown {
+        color: var(--srp-text-colour);
+        background: var(--srp-bg-colour-2);
+        .active {
+            color: var(--srp-text-colour);
+            background-color: var(--srp-bg-colour);
         }
     }
 }

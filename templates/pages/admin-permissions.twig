@@ -30,15 +30,17 @@
                         {% for role in roles %}
                             <tr class="">
                                 <td>
-                                    <label for="groups-{{ division.id }}-{{ role }}">
+                                    <label id="groups-{{ division.id }}-{{ role }}-label"
+                                           for="groups-{{ division.id }}-{{ role }}">
                                         {{ role }}
                                     </label>
                                 </td>
                                 <td>
                                     <input type="hidden" name="groups[{{ role }}]" value="">
 
-                                    <select id="groups-{{ division.id }}-{{ role }}" multiple
-                                            name="groups[{{ role }}][]" size="5"
+                                    <select id="groups-{{ division.id }}-{{ role }}"
+                                            aria-labelledby="groups-{{ division.id }}-{{ role }}-label"
+                                            multiple name="groups[{{ role }}][]" size="5"
                                             class="form-select srp-multiselect">
                                         {% for group in groups %}
                                             {% set selected = '' %}

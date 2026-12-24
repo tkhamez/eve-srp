@@ -1,6 +1,5 @@
 import {Popover} from 'bootstrap';
-import $ from "jquery";
-import '@selectize/selectize';
+import TomSelect from 'tom-select';
 
 window.addEventListener('load', () => {
     EveSrp.initPopover();
@@ -20,7 +19,9 @@ window.EveSrp = {
     },
 
     initMultiselect: () => {
-        $('.srp-multiselect').selectize({});
+        document.querySelectorAll('.srp-multiselect').forEach((element) => {
+            new TomSelect(element, {});
+        });
     },
 
     initCopyText: () => {

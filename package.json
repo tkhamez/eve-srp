@@ -3,10 +3,9 @@
   "private": true,
   "license": "MIT",
   "dependencies": {
-    "@selectize/selectize": "^0.15.2",
     "bootstrap": "^5.2.0",
     "bootstrap-icons": "^1.9.1",
-    "jquery": "^3.8.0"
+    "tom-select": "^2.7.0"
   },
   "devDependencies": {
     "clean-webpack-plugin": "^4.0.0",
