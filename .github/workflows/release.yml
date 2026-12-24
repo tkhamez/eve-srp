@@ -31,7 +31,7 @@ jobs:
           npm ci
           npm run build
         env:
-          EVE_SRP_DB_URL: 'mysql://user:@127.0.0.1/db?serverVersion=10.5.22-MariaDB-1:10.5.22+maria~ubu2004'
+          EVE_SRP_DB_URL: 'mysql://user:@127.0.0.1/db?serverVersion=8.0.22'
           EVE_SRP_SSO_CLIENT_ID:
           EVE_SRP_SSO_CLIENT_SECRET:
           EVE_SRP_SSO_REDIRECT_URI:
