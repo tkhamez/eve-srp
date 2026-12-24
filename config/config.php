@@ -10,8 +10,8 @@ return [
     'DB_URL'         => $_ENV['EVE_SRP_DB_URL'],
     'SESSION_SECURE' => $_ENV['EVE_SRP_SESSION_SECURE'] ?? '0',
 
-    // Customizing
-    'APP_TITLE'                  => $_ENV['EVE_SRP_APP_TITLE']    ?? 'Ship Replacement Program',
+    // Customising
+    'APP_TITLE'                  => $_ENV['EVE_SRP_APP_TITLE']    ?? 'Ship Replacement Programme',
     'APP_LOGO'                   => $_ENV['EVE_SRP_APP_LOGO']     ?? '/static/logo-srp.png',
     'APP_LOGO_ALT'               => $_ENV['EVE_SRP_APP_LOGO_ALT'] ?? 'SRP Logo',
     'LOGIN_HINT'                 => $_ENV['EVE_SRP_LOGIN_HINT']   ?? '',

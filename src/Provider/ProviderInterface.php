@@ -36,7 +36,7 @@ interface ProviderInterface
     /**
      * Returns all groups that a character can have.
      *
-     * This is called when a global admin synchronizes the groups.
+     * This is called when a global admin synchronises the groups.
      *
      * @return string[]
      * @throws Exception

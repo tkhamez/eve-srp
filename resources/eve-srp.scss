@@ -3,15 +3,15 @@
 @import "~bootstrap/dist/css/bootstrap.css";
 
 :root {
-    --srp-text-color: #f8f9fa; // color of .text-light
-    --srp-text-color2: #adb5bd;
+    --srp-text-colour: #f8f9fa; // colour of .text-light
+    --srp-text-colour2: #adb5bd;
 
-    --srp-bg-color: #212529; // color of .bg-dark
-    --srp-bg-color-2: #2c3034; // lighter, color of odd table rows
+    --srp-bg-colour: #212529; // colour of .bg-dark
+    --srp-bg-colour-2: #2c3034; // lighter, colour of odd table rows
 
-    // Colors were taken from the Bootswatch Cyborg theme.
-    --srp-link-color: #2a9fd6; // also used in .srp-external-link
-    --srp-link-color-hover: #227fab;
+    // Colours were taken from the Bootswatch Cyborg theme.
+    --srp-link-colour: #2a9fd6; // also used in .srp-external-link
+    --srp-link-colour-hover: #227fab;
 
     --srp-max-width: 1600px;
     --srp-footer-height: 51px;
@@ -43,7 +43,7 @@ body {
         position: relative;
         padding-right: 29px;
         z-index: 1;
-        background-color: var(--srp-bg-color);
+        background-color: var(--srp-bg-colour);
     }
 
     .github {
@@ -62,9 +62,9 @@ body {
 // General
 
 a {
-    color: var(--srp-link-color);
+    color: var(--srp-link-colour);
     &:hover {
-        color: var(--srp-link-color-hover);
+        color: var(--srp-link-colour-hover);
     }
 }
 
@@ -82,7 +82,7 @@ a {
 }
 
 .srp-bg-dark-2 {
-    background-color: var(--srp-bg-color-2);
+    background-color: var(--srp-bg-colour-2);
 }
 
 .srp-text-with-title {
@@ -96,7 +96,7 @@ a {
 
 .srp-text-muted {
     --bs-text-opacity: 1;
-    color: var(--srp-text-color2) !important;
+    color: var(--srp-text-colour2) !important;
 }
 
 // Components
@@ -110,8 +110,8 @@ a {
 .form-control,
 .form-control:focus,
 .form-select {
-    color: var(--srp-text-color);
-    background-color: var(--srp-bg-color-2);
+    color: var(--srp-text-colour);
+    background-color: var(--srp-bg-colour-2);
 }
 .form-select {
     // $form-select-indicator
@@ -119,42 +119,42 @@ a {
 }
 .form-text,
 .form-control::placeholder {
-    color: var(--srp-text-color2);
+    color: var(--srp-text-colour2);
 }
 
 .popover {
-    background-color: var(--srp-bg-color);
+    background-color: var(--srp-bg-colour);
     border-color: grey;
     .popover-body {
-        color: var(--srp-text-color);
+        color: var(--srp-text-colour);
     }
     .popover-header {
-        background-color: var(--srp-bg-color-2);
-        color: var(--srp-text-color);
+        background-color: var(--srp-bg-colour-2);
+        color: var(--srp-text-colour);
     }
 }
 
 .selectize-control {
     .selectize-input {
-        background-color: var(--srp-bg-color-2);
+        background-color: var(--srp-bg-colour-2);
         input {
-            color: var(--srp-text-color);
+            color: var(--srp-text-colour);
         }
     }
 }
 
 .pagination {
-    --bs-pagination-bg: var(--srp-bg-color);
-    --bs-pagination-color: var(--srp-text-color);
-    --bs-pagination-hover-bg: var(--srp-bg-color-2);
-    --bs-pagination-hover-color: var(--srp-text-color);
-    --bs-pagination-focus-bg: var(--srp-bg-color-2);
-    --bs-pagination-focus-color: var(--srp-text-color);
-    --bs-pagination-disabled-bg: var(--srp-bg-color);
+    --bs-pagination-bg: var(--srp-bg-colour);
+    --bs-pagination-color: var(--srp-text-colour);
+    --bs-pagination-hover-bg: var(--srp-bg-colour-2);
+    --bs-pagination-hover-color: var(--srp-text-colour);
+    --bs-pagination-focus-bg: var(--srp-bg-colour-2);
+    --bs-pagination-focus-color: var(--srp-text-colour);
+    --bs-pagination-disabled-bg: var(--srp-bg-colour);
     --bs-pagination-disabled-color: var(--bs-gray-600);
-    --bs-pagination-border-color: var(--srp-bg-color-2);
-    --bs-pagination-hover-border-color: var(--srp-bg-color-2);
-    --bs-pagination-disabled-border-color: var(--srp-bg-color-2);
+    --bs-pagination-border-color: var(--srp-bg-colour-2);
+    --bs-pagination-hover-border-color: var(--srp-bg-colour-2);
+    --bs-pagination-disabled-border-color: var(--srp-bg-colour-2);
 }
 
 // Pages
@@ -171,7 +171,7 @@ a {
 .page-request {
     .data-changes .border-bottom,
     .data-modifier.border-bottom {
-        border-bottom-color: var(--bs-table-border-color) !important;
+        border-bottom-color: var(--bs-table-border-colour) !important;
     }
     .data-changes {
         .data td {

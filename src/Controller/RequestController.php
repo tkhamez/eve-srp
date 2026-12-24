@@ -249,7 +249,7 @@ class RequestController
         if (!$srpRequest || !$this->userService->maySeeRequest($srpRequest)) {
             $srpRequest = null;
             $this->flashMessage->addMessage(
-                'Request not found or not authorized to view it.',
+                'Request not found or not authorised to view it.',
                 FlashMessage::TYPE_WARNING
             );
         }

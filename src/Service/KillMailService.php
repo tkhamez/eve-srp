@@ -24,17 +24,17 @@ class KillMailService
     private const IMPLANT = 'Implant';
     private const SHIP_HANGAR = 'Ship Hangar';
     private const FLEET_HANGAR = 'Fleet Hangar';
-    private const SPECIALIZED_FUEL_BAY = 'Specialized Fuel Bay';
-    private const SPECIALIZED_ORE_HOLD = 'Specialized Ore Hold/Mining Hold';
-    private const SPECIALIZED_GAS_HOLD = 'Specialized Gas Hold';
-    private const SPECIALIZED_ICE_HOLD = 'Specialized Ice Hold';
-    #private const SPECIALIZED_ASTEROID_HOLD = 'Specialized Asteroid Hold';
-    private const SPECIALIZED_MINERAL_HOLD = 'Specialized Mineral Hold';
-    #private const SPECIALIZED_SHIP_HOLD = 'Specialized Ship Hold';
-    #private const SPECIALIZED_INDUSTRIAL_SHIP_HOLD = 'Specialized Industrial Ship Hold';
-    private const SPECIALIZED_AMMO_HOLD = 'Specialized Ammo Hold';
-    private const SPECIALIZED_COMMAND_CENTER_HOLD = 'Specialized Command Center Hold';
-    private const SPECIALIZED_PLANETARY_COMMODITIES_HOLD = 'Specialized Planetary Commodities Hold';
+    private const SPECIALISED_FUEL_BAY = 'Specialised Fuel Bay';
+    private const SPECIALISED_ORE_HOLD = 'Specialised Ore Hold/Mining Hold';
+    private const SPECIALISED_GAS_HOLD = 'Specialised Gas Hold';
+    private const SPECIALISED_ICE_HOLD = 'Specialised Ice Hold';
+    #private const SPECIALISED_ASTEROID_HOLD = 'Specialised Asteroid Hold';
+    private const SPECIALISED_MINERAL_HOLD = 'Specialised Mineral Hold';
+    #private const SPECIALISED_SHIP_HOLD = 'Specialised Ship Hold';
+    #private const SPECIALISED_INDUSTRIAL_SHIP_HOLD = 'Specialised Industrial Ship Hold';
+    private const SPECIALISED_AMMO_HOLD = 'Specialised Ammo Hold';
+    private const SPECIALISED_COMMAND_CENTER_HOLD = 'Specialised Command Center Hold';
+    private const SPECIALISED_PLANETARY_COMMODITIES_HOLD = 'Specialised Planetary Commodities Hold';
     private const BOOSTER_BAY = 'Booster Hold';
     private const SUBSYSTEM_BAY = 'Subsystem Hold';
     private const FRIGATE_ESCAPE_BAY = 'Frigate escape bay Hangar';
@@ -95,17 +95,17 @@ class KillMailService
         127 => self::SUB_SYSTEM_SLOT, # SubSystem2
         128 => self::SUB_SYSTEM_SLOT, # SubSystem3
 
-        133 => self::SPECIALIZED_FUEL_BAY, # SpecializedFuelBay
-        134 => self::SPECIALIZED_ORE_HOLD, # SpecializedOreHold
-        135 => self::SPECIALIZED_GAS_HOLD, # SpecializedGasHold
-        181 => self::SPECIALIZED_ICE_HOLD, # SpecializedIceHold
-        #182 => self::SPECIALIZED_ASTEROID_HOLD, # SpecializedAsteroidHold
-        136 => self::SPECIALIZED_MINERAL_HOLD, # SpecializedMineralHold
-        #138 => self::SPECIALIZED_SHIP_HOLD, # SpecializedShipHold
-        #142 => self::SPECIALIZED_INDUSTRIAL_SHIP_HOLD, # SpecializedIndustrialShipHold
-        143 => self::SPECIALIZED_AMMO_HOLD, # SpecializedAmmoHold
-        148 => self::SPECIALIZED_COMMAND_CENTER_HOLD, # SpecializedCommandCenterHold
-        149 => self::SPECIALIZED_PLANETARY_COMMODITIES_HOLD, # SpecializedPlanetaryCommoditiesHold
+        133 => self::SPECIALISED_FUEL_BAY, # SpecialisedFuelBay
+        134 => self::SPECIALISED_ORE_HOLD, # SpecialisedOreHold
+        135 => self::SPECIALISED_GAS_HOLD, # SpecialisedGasHold
+        181 => self::SPECIALISED_ICE_HOLD, # SpecialisedIceHold
+        #182 => self::SPECIALISED_ASTEROID_HOLD, # SpecialisedAsteroidHold
+        136 => self::SPECIALISED_MINERAL_HOLD, # SpecialisedMineralHold
+        #138 => self::SPECIALISED_SHIP_HOLD, # SpecialisedShipHold
+        #142 => self::SPECIALISED_INDUSTRIAL_SHIP_HOLD, # SpecialisedIndustrialShipHold
+        143 => self::SPECIALISED_AMMO_HOLD, # SpecialisedAmmoHold
+        148 => self::SPECIALISED_COMMAND_CENTER_HOLD, # SpecialisedCommandCenterHold
+        149 => self::SPECIALISED_PLANETARY_COMMODITIES_HOLD, # SpecialisedPlanetaryCommoditiesHold
 
         176 => self::BOOSTER_BAY, # BoosterBay
         177 => self::SUBSYSTEM_BAY, # SubsystemBay
@@ -127,17 +127,17 @@ class KillMailService
         self::SHIP_HANGAR,
         self::FLEET_HANGAR,
         self::FRIGATE_ESCAPE_BAY,
-        self::SPECIALIZED_FUEL_BAY,
-        self::SPECIALIZED_ORE_HOLD,
-        self::SPECIALIZED_GAS_HOLD,
-        self::SPECIALIZED_MINERAL_HOLD,
-        self::SPECIALIZED_AMMO_HOLD,
-        self::SPECIALIZED_COMMAND_CENTER_HOLD,
-        self::SPECIALIZED_PLANETARY_COMMODITIES_HOLD,
-        self::SPECIALIZED_ICE_HOLD,
-        #self::SPECIALIZED_ASTEROID_HOLD,
-        #self::SPECIALIZED_SHIP_HOLD,
-        #self::SPECIALIZED_INDUSTRIAL_SHIP_HOLD,
+        self::SPECIALISED_FUEL_BAY,
+        self::SPECIALISED_ORE_HOLD,
+        self::SPECIALISED_GAS_HOLD,
+        self::SPECIALISED_MINERAL_HOLD,
+        self::SPECIALISED_AMMO_HOLD,
+        self::SPECIALISED_COMMAND_CENTER_HOLD,
+        self::SPECIALISED_PLANETARY_COMMODITIES_HOLD,
+        self::SPECIALISED_ICE_HOLD,
+        #self::SPECIALISED_ASTEROID_HOLD,
+        #self::SPECIALISED_SHIP_HOLD,
+        #self::SPECIALISED_INDUSTRIAL_SHIP_HOLD,
         self::IMPLANT,
     ];
 
