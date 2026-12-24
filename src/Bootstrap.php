@@ -81,10 +81,15 @@ class Bootstrap
             } else {
                 $msg = 'Error 500';
             }
-            echo "<body style='background-color: black; color: white;'>
-                    <h1>$msg</h1>
-                    <a style='color: white;' href='/'>Home</a>
-                </body>";
+            echo "<html lang='en'>
+                    <head>
+                        <title>EVE-SRP</title>
+                    </head>          
+                    <body>
+                        <h1>$msg</h1>
+                        <a href='/'>Home</a>
+                    </body>
+                </html>";
         }
     }
 
