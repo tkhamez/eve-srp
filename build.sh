@@ -8,7 +8,7 @@ git checkout-index -a -f --prefix="${DIR}"/build/eve-srp/
 
 # Add required configuration
 {
-  echo "EVE_SRP_DB_URL=sqlite:///:memory:"
+  echo "EVE_SRP_DB_URL=mysql://user:@127.0.0.1/db?serverVersion=8.0.22"
   echo "EVE_SRP_SSO_CLIENT_ID="
   echo "EVE_SRP_SSO_CLIENT_SECRET="
   echo "EVE_SRP_SSO_REDIRECT_URI="
@@ -36,11 +36,7 @@ rm "${DIR}"/build/eve-srp/webpack.config.js
 rm "${DIR}"/build/eve-srp/config/.env
 rm "${DIR}"/build/eve-srp/config/docker-nginx.conf
 rm "${DIR}"/build/eve-srp/config/Dockerfile
-rm "${DIR}"/build/eve-srp/config/dockerfile-php81-fpm
-rm "${DIR}"/build/eve-srp/config/dockerfile-php82-fpm
-rm "${DIR}"/build/eve-srp/config/dockerfile-php83-fpm
-rm "${DIR}"/build/eve-srp/config/dockerfile-php84-fpm
-rm "${DIR}"/build/eve-srp/config/dockerfile-php85-fpm
+rm "${DIR}"/build/eve-srp/config/dockerfile-php-fpm
 rm "${DIR}"/build/eve-srp/storage/.gitkeep
 rm -r "${DIR}"/build/eve-srp/.github
 rm -r "${DIR}"/build/eve-srp/node_modules
