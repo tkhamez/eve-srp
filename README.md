@@ -86,7 +86,7 @@ docker exec eve_srp_prod sh -c "tail -f ../storage/logs/*.log"
 
 ### Manual Installation
 
-To run the application, you need a Linux OS (others may work but were not tested), PHP >=8.1.0
+To run the application, you need a Linux OS (others may work but were not tested), PHP >=8.2.0
 with the extension `json`, `gmp` and one of `pdo_mysql` or `pdo_pgsql`, and a web server with support for 
 PHP and URL rewriting.
 
