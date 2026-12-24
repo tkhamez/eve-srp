@@ -18,7 +18,7 @@
             {{ data.csrfFormInput|raw }}
             <input type="hidden" name="id" value="{{ division.id }}">
             <div class="card-body">
-                <h4 class="card-title">Division: {{ division.name }}</h4>
+                <h3 class="card-title">Division: {{ division.name }}</h3>
                 <table class="table table-dark">
                     <thead>
                         <tr>
@@ -29,11 +29,16 @@
                     <tbody>
                         {% for role in roles %}
                             <tr class="">
-                                <td>{{ role }}</td>
+                                <td>
+                                    <label for="groups-{{ division.id }}-{{ role }}">
+                                        {{ role }}
+                                    </label>
+                                </td>
                                 <td>
                                     <input type="hidden" name="groups[{{ role }}]" value="">
-                                    <!--suppress HtmlFormInputWithoutLabel -->
-                                    <select multiple name="groups[{{ role }}][]" size="5"
+
+                                    <select id="groups-{{ division.id }}-{{ role }}" multiple
+                                            name="groups[{{ role }}][]" size="5"
                                             class="form-select srp-multiselect">
                                         {% for group in groups %}
                                             {% set selected = '' %}

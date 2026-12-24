@@ -1,10 +1,12 @@
 
-<h5>
+<h2>Ship</h2>
+
+<h3>
     {% if shipTypeId %}
         <img src="https://images.evetech.net/types/{{ shipTypeId }}/icon?size=64" alt="ship icon">
     {% endif %}
     {{ shipName }}
-</h5>
+</h3>
 
 {% if killError %}
     <div class="alert alert-warning">{{ killError }}</div>
@@ -12,7 +14,7 @@
 
 {% for slot, itemsInSlot in items %}
     <div>
-        <h6 class="mt-3">{{ slot }}</h6>
+        <h4 class="mt-3">{{ slot }}</h4>
         {% for itemSlot in itemsInSlot %}
             <div class="small">
                 {% for item in itemSlot %}

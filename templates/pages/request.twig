@@ -19,6 +19,16 @@
                         {% include 'pages/request--data.twig' with { 'request': request } only %}
                     </div>
                 </div>
+                <div class="card bg-dark text-light mb-3 border-light">
+                    <div class="card-body">
+                        {% include 'pages/request--review.twig' with { 'request': request } only %}
+                    </div>
+                </div>
+                <div class="card bg-dark text-light mb-3 border-light">
+                    <div class="card-body">
+                        {% include 'pages/request--changes.twig' with { 'request': request } only %}
+                    </div>
+                </div>
                 <div class="card bg-dark text-light border-light mt-3">
                     <div class="card-body">
                         {% include 'pages/request--payouts.twig' with { 'currentPayouts': currentPayouts} only %}
