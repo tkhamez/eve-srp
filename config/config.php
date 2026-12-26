@@ -45,6 +45,6 @@ return [
     ],
 
     'ESI' => [
-        'compatibility_date' => '2025-12-16',
+        'compatibility_date' => '2026-11-19',
     ],
 ];
