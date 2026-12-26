@@ -22,8 +22,6 @@ class ApiService
 
     private string $killboardBaseUrl;
 
-    private string $lastError = '';
-
     private mixed $esiUserAgent;
 
     private $esiCompatibilityDate;
@@ -37,11 +35,6 @@ class ApiService
         $this->killboardBaseUrl = $settings['URLs']['zkillboard'];
         $this->esiUserAgent = $settings['HTTP_USER_AGENT'];
         $this->esiCompatibilityDate = $settings['ESI']['compatibility_date'];
-    }
-
-    public function getLastError(): string
-    {
-        return $this->lastError;
     }
 
     public function getEsiData(string $path): array|\stdClass|null
@@ -155,15 +148,12 @@ class ApiService
      */
     private function sendRequest(RequestInterface $request, int $followRedirects = 0): array|\stdClass|null
     {
-        $this->lastError = '';
-
         $redirectCount = 0;
         while (true) {
             try {
                 $apiResponse = $this->httpClient->sendRequest($request);
             } catch (ClientExceptionInterface $e) {
-                $this->lastError = $e->getMessage();
-                error_log(__METHOD__ . " Request: $this->lastError");
+                error_log(__METHOD__ . " Request: " . $e->getMessage());
                 return null;
             }
 
@@ -206,8 +196,7 @@ class ApiService
                 return null;
             }
             if (json_last_error() !== \JSON_ERROR_NONE) {
-                $this->lastError = json_last_error_msg();
-                error_log(__METHOD__ . " Json: $this->lastError; $url, $status, $body");
+                error_log(__METHOD__ . ' Json: ' . json_last_error_msg() . "; $url, $status, $body");
                 return null;
             }
         }

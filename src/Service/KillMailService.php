@@ -196,7 +196,7 @@ class KillMailService
         $esiLink = $this->apiService->getEsiKillPath($request->getId(), (string) $request->getEsiHash());
         $result = $this->apiService->getEsiData($esiLink);
 
-        return $result ?: $this->apiService->getLastError();
+        return $result ?: 'Failed to fetch kill mail.';
     }
 
     public function sortItems(array $items, int $killMailId): array
