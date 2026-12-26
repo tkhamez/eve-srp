@@ -9,7 +9,7 @@ EVE-SRP: Web application for Ship Replacement Requests in EVE Online.
 - **Backend:** PHP ^8.1, Slim 4, Doctrine ORM 3, Twig 3, PHP-DI 7
 - **Frontend:** Webpack 5, Bootstrap 5, SASS
 - **Tests:** PHPUnit 10.5
-- **DB:** MySQL/MariaDB 10.6+ or PostgreSQL 13
+- **DB:** MySQL/MariaDB 10.11+ or PostgreSQL 13
 - **Node:** >= 20.14
 
 ## Structure
