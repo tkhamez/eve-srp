@@ -40,7 +40,9 @@ use EveSrp\Twig\GlobalData;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 use Psr\Container\ContainerInterface;
+use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
+use Slim\Psr7\Factory\RequestFactory;
 use Slim\Psr7\Factory\ResponseFactory;
 use Tkhamez\Slim\RoleAuth\RoleProviderInterface;
 use Twig\Environment;
@@ -63,6 +65,9 @@ final class Container
             ResponseFactoryInterface::class => function (ContainerInterface $container) {
                 return $container->get(ResponseFactory::class);
             },
+            RequestFactoryInterface::class => function (ContainerInterface $container) {
+                return $container->get(RequestFactory::class);
+            },
 
             // Provider
             RoleProviderInterface::class => function (ContainerInterface $container) {
@@ -74,6 +79,9 @@ final class Container
             },
 
             // Guzzle HTTP client
+            \Psr\Http\Client\ClientInterface::class => function (ContainerInterface $container) {
+                return $container->get(ClientInterface::class);
+            },
             ClientInterface::class => function () {
                 return new Client();
             },

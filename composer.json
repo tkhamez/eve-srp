@@ -20,6 +20,7 @@
         "guzzlehttp/guzzle": "^8.8",
         "php-di/php-di": "^7.0",
         "psr/container": "^2.0",
+        "psr/http-client": "^1.0",
         "psr/http-factory": "^1.1",
         "slim/psr7": "^1.0",
         "slim/slim": "^4.2",

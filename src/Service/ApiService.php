@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace EveSrp\Service;
 
 use EveSrp\Settings;
-use GuzzleHttp\ClientInterface;
-use GuzzleHttp\Exception\GuzzleException;
+use Psr\Http\Client\ClientExceptionInterface;
+use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestFactoryInterface;
 
 class ApiService
 {
@@ -22,8 +23,11 @@ class ApiService
 
     private $esiCompatibilityDate;
 
-    public function __construct(private readonly ClientInterface $httpClient, Settings $settings)
-    {
+    public function __construct(
+        private readonly ClientInterface $httpClient,
+        private readonly RequestFactoryInterface $requestFactory,
+        Settings $settings,
+    ) {
         $this->esiBaseUrl = $settings['URLs']['esi'];
         $this->killboardBaseUrl = $settings['URLs']['zkillboard'];
         $this->esiUserAgent = $settings['HTTP_USER_AGENT'];
@@ -46,21 +50,26 @@ class ApiService
     {
         $this->lastError = '';
 
-        $options = ['headers' => []];
         if (!str_starts_with($url, 'http')) {
-            $url = "$this->esiBaseUrl/$url";
-            $options['headers']['X-Compatibility-Date'] = $this->esiCompatibilityDate;
-            $options['headers']['User-Agent'] = $this->esiUserAgent;
+            $request = $this->requestFactory->createRequest('GET', "$this->esiBaseUrl/$url");
+            $request = $request->withHeader('X-Compatibility-Date', $this->esiCompatibilityDate);
+            $request = $request->withHeader('User-Agent', $this->esiUserAgent);
+        } else {
+            $request = $this->requestFactory->createRequest('GET', $url);
         }
 
         try {
-            $apiResponse = $this->httpClient->request('GET', $url, $options);
-        } catch (GuzzleException $e) {
+            $apiResponse = $this->httpClient->sendRequest($request);
+        } catch (ClientExceptionInterface $e) {
             $this->lastError = $e->getMessage();
             error_log(__METHOD__ . " request: $this->lastError");
             return null;
         }
-        $apiData = \json_decode($apiResponse->getBody()->__toString());
+        try {
+            $apiData = \json_decode($apiResponse->getBody()->__toString());
+        } catch (\ValueError) {
+            $apiData = null;
+        }
         if ($apiData === null) {
             $this->lastError = json_last_error_msg();
             error_log(__METHOD__ . " json: $this->lastError");

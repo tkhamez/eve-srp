@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "eb841574f0b7c71606ced7830303ec94",
+    "content-hash": "c6aca18fe9f2b84cd3f0be2cacbf8ada",
     "packages": [
         {
             "name": "bravecollective/neucore-api",
