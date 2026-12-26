@@ -63,17 +63,31 @@ class ApiService
             $apiResponse = $this->httpClient->sendRequest($request);
         } catch (ClientExceptionInterface $e) {
             $this->lastError = $e->getMessage();
-            error_log(__METHOD__ . " request: $this->lastError");
+            error_log(__METHOD__ . " Request: $this->lastError");
             return null;
         }
-        try {
-            $apiData = \json_decode($apiResponse->getBody()->__toString());
-        } catch (\ValueError) {
-            $apiData = null;
+
+        $status = $apiResponse->getStatusCode();
+        $body = $apiResponse->getBody()->__toString();
+
+        $apiData = null;
+        if ($body !== '') {
+            try {
+                $apiData = \json_decode($apiResponse->getBody()->__toString());
+            } catch (\ValueError $e) {
+                error_log(__METHOD__ . " Json:" . $e->getMessage() . "; status: $status, body: $body");
+                return null;
+            }
+            if (json_last_error() !== \JSON_ERROR_NONE) {
+                $this->lastError = json_last_error_msg();
+                error_log(__METHOD__ . " Json: $this->lastError; status: $status, body: $body");
+                return null;
+            }
         }
-        if ($apiData === null) {
-            $this->lastError = json_last_error_msg();
-            error_log(__METHOD__ . " json: $this->lastError");
+
+        if ($status >= 400) {
+            $url = $request->getUri()->__toString();
+            error_log(__METHOD__ . " Status: $url, $status, " . \json_encode($apiData));
             return null;
         }
 
