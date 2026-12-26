@@ -166,8 +166,14 @@ Only tested on Linux.
 docker compose up
 ```
 
-The database connection string is: `mysql://root:eve_srp@eve_srp_db/eve_srp`. To run the unit tests add a
-database named `eve_srp_test`.
+The database connection string is: `mysql://root:eve_srp@eve_srp_db/eve_srp`.
+
+To run the unit tests add a database named `eve_srp_test`:
+
+```
+docker exec eve_srp_db sh -c 'mysql -e "CREATE DATABASE IF NOT EXISTS eve_srp_test" -uroot -peve_srp'
+docker exec eve_srp_db sh -c 'mysql -e "GRANT ALL PRIVILEGES ON eve_srp_test.* TO eve_srp@\"%\";" -uroot -peve_srp'
+```
 
 The application is available at: http://localhost:8000.
 
