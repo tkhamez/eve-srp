@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace EveSrp\Service;
 
 use EveSrp\Settings;
+use GuzzleHttp\Psr7\Uri;
+use GuzzleHttp\Psr7\UriResolver;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
@@ -13,6 +15,8 @@ use Psr\Http\Message\RequestInterface;
 class ApiService
 {
     private const URL_PART_KILL_MAILS = 'killmails';
+
+    private const REDIRECT_STATUS_CODES = [301, 302, 303, 307, 308];
 
     private string $esiBaseUrl;
 
@@ -144,20 +148,53 @@ class ApiService
         return '';
     }
 
-    private function sendRequest(RequestInterface $request): array|\stdClass|null
+    /**
+     * @param RequestInterface $request
+     * @param int $followRedirects Maximum numbers of redirects to follow.
+     * @return array|\stdClass|null
+     */
+    private function sendRequest(RequestInterface $request, int $followRedirects = 0): array|\stdClass|null
     {
         $this->lastError = '';
 
-        try {
-            $apiResponse = $this->httpClient->sendRequest($request);
-        } catch (ClientExceptionInterface $e) {
-            $this->lastError = $e->getMessage();
-            error_log(__METHOD__ . " Request: $this->lastError");
-            return null;
+        $redirectCount = 0;
+        while (true) {
+            try {
+                $apiResponse = $this->httpClient->sendRequest($request);
+            } catch (ClientExceptionInterface $e) {
+                $this->lastError = $e->getMessage();
+                error_log(__METHOD__ . " Request: $this->lastError");
+                return null;
+            }
+
+            $status = $apiResponse->getStatusCode();
+            $location = $apiResponse->getHeaderLine('Location');
+
+            if (
+                $followRedirects === 0
+                || !in_array($status, self::REDIRECT_STATUS_CODES, true)
+                || $location === ''
+            ) {
+                break;
+            }
+
+            if ($redirectCount >= $followRedirects) {
+                error_log(__METHOD__ . ' Request: Too many redirects');
+                return null;
+            }
+
+            try {
+                $redirectUri = UriResolver::resolve($request->getUri(), new Uri($location));
+                $request = $request->withUri($redirectUri);
+            } catch (\InvalidArgumentException $e) {
+                error_log(__METHOD__ . ' Request: Invalid redirect URL: ' . $e->getMessage());
+                return null;
+            }
+
+            $redirectCount++;
         }
 
         $url = $request->getUri()->__toString();
-        $status = $apiResponse->getStatusCode();
         $body = $apiResponse->getBody()->__toString();
 
         $apiData = null;
