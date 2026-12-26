@@ -174,19 +174,19 @@ class SubmitController
             return false;
         }
 
-        $shipData = $this->apiService->getEsiData(
-            "/universe/types/{$killMailData->victim->ship_type_id}/?language=en-us"
+        $shipData = $this->apiService->getEveSdkData(
+            "/types/{$killMailData->victim->ship_type_id}.json"
         );
         if ($shipData === null) {
-            $this->flashMessage->addMessage("API error (ESI ship type).", FlashMessage::TYPE_WARNING);
+            $this->flashMessage->addMessage("API error (SDK ship type).", FlashMessage::TYPE_WARNING);
             return false;
         }
 
-        $systemData = $this->apiService->getEsiData(
-            "/universe/systems/$killMailData->solar_system_id/?language=en-us"
+        $systemData = $this->apiService->getEveSdkData(
+            "/mapSolarSystems/$killMailData->solar_system_id.json"
         );
         if ($systemData === null) {
-            $this->flashMessage->addMessage("API error (ESI solar system).", FlashMessage::TYPE_WARNING);
+            $this->flashMessage->addMessage("API error (SDK solar system).", FlashMessage::TYPE_WARNING);
             return false;
         }
 
@@ -209,9 +209,9 @@ class SubmitController
 
         $request
             ->setCharacter($pilot)
-            ->setShip($shipData->name)
+            ->setShip($shipData->name->en)
             ->setKillTime($killTime)
-            ->setSolarSystem($systemData->name)
+            ->setSolarSystem($systemData->name->en)
             ->setCorporationId($killMailData->victim->corporation_id)
             ->setCorporationName($corporationData->name)
             ->setAllianceId($corporationData->alliance_id ?? null)
