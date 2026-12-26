@@ -152,7 +152,7 @@ class SubmitController
 
     private function setDataFromEsi(Request $request, string $esiPath): bool
     {
-        $killMailData = $this->apiService->getJsonData($esiPath);
+        $killMailData = $this->apiService->getEsiData($esiPath);
         if ($killMailData === null) {
             $this->flashMessage->addMessage("API error (ESI kill mail).", FlashMessage::TYPE_WARNING);
             return false;
@@ -174,7 +174,7 @@ class SubmitController
             return false;
         }
 
-        $shipData = $this->apiService->getJsonData(
+        $shipData = $this->apiService->getEsiData(
             "/universe/types/{$killMailData->victim->ship_type_id}/?language=en-us"
         );
         if ($shipData === null) {
@@ -182,7 +182,7 @@ class SubmitController
             return false;
         }
 
-        $systemData = $this->apiService->getJsonData(
+        $systemData = $this->apiService->getEsiData(
             "/universe/systems/$killMailData->solar_system_id/?language=en-us"
         );
         if ($systemData === null) {
@@ -190,7 +190,7 @@ class SubmitController
             return false;
         }
 
-        $corporationData = $this->apiService->getJsonData(
+        $corporationData = $this->apiService->getEsiData(
             "/corporations/{$killMailData->victim->corporation_id}/"
         );
         if ($corporationData === null) {
@@ -200,7 +200,7 @@ class SubmitController
 
         $allianceData = null;
         if (isset($corporationData->alliance_id)) {
-            $allianceData = $this->apiService->getJsonData("/alliances/$corporationData->alliance_id/");
+            $allianceData = $this->apiService->getEsiData("/alliances/$corporationData->alliance_id/");
             if ($allianceData === null) {
                 $this->flashMessage->addMessage("API error (ESI alliances).", FlashMessage::TYPE_WARNING);
                 return false;

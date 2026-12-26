@@ -8,6 +8,7 @@ use EveSrp\Settings;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
+use Psr\Http\Message\RequestInterface;
 
 class ApiService
 {
@@ -39,6 +40,15 @@ class ApiService
         return $this->lastError;
     }
 
+    public function getEsiData(string $path): array|\stdClass|null
+    {
+        $path = ltrim($path, '/');
+        $request = $this->requestFactory->createRequest('GET', "$this->esiBaseUrl/$path");
+        $request = $request->withHeader('X-Compatibility-Date', $this->esiCompatibilityDate);
+        $request = $request->withHeader('User-Agent', $this->esiUserAgent);
+        return $this->sendRequest($request);
+    }
+
     /**
      * Makes an HTTP request and returns the decoded JSON response.
      *
@@ -48,50 +58,8 @@ class ApiService
      */
     public function getJsonData(string $url): array|\stdClass|null
     {
-        $this->lastError = '';
-
-        if (!str_starts_with($url, 'http')) {
-            $url = ltrim($url, '/');
-            $request = $this->requestFactory->createRequest('GET', "$this->esiBaseUrl/$url");
-            $request = $request->withHeader('X-Compatibility-Date', $this->esiCompatibilityDate);
-            $request = $request->withHeader('User-Agent', $this->esiUserAgent);
-        } else {
-            $request = $this->requestFactory->createRequest('GET', $url);
-        }
-
-        try {
-            $apiResponse = $this->httpClient->sendRequest($request);
-        } catch (ClientExceptionInterface $e) {
-            $this->lastError = $e->getMessage();
-            error_log(__METHOD__ . " Request: $this->lastError");
-            return null;
-        }
-
-        $status = $apiResponse->getStatusCode();
-        $body = $apiResponse->getBody()->__toString();
-
-        $apiData = null;
-        if ($body !== '') {
-            try {
-                $apiData = \json_decode($apiResponse->getBody()->__toString());
-            } catch (\ValueError $e) {
-                error_log(__METHOD__ . " Json:" . $e->getMessage() . "; status: $status, body: $body");
-                return null;
-            }
-            if (json_last_error() !== \JSON_ERROR_NONE) {
-                $this->lastError = json_last_error_msg();
-                error_log(__METHOD__ . " Json: $this->lastError; status: $status, body: $body");
-                return null;
-            }
-        }
-
-        if ($status >= 400) {
-            $url = $request->getUri()->__toString();
-            error_log(__METHOD__ . " Status: $url, $status, " . \json_encode($apiData));
-            return null;
-        }
-
-        return $apiData;
+        $request = $this->requestFactory->createRequest('GET', $url);
+        return $this->sendRequest($request);
     }
 
     /**
@@ -174,5 +142,44 @@ class ApiService
             return "$this->killboardBaseUrl/kill/$killId/";
         }
         return '';
+    }
+
+    private function sendRequest(RequestInterface $request): array|\stdClass|null
+    {
+        $this->lastError = '';
+
+        try {
+            $apiResponse = $this->httpClient->sendRequest($request);
+        } catch (ClientExceptionInterface $e) {
+            $this->lastError = $e->getMessage();
+            error_log(__METHOD__ . " Request: $this->lastError");
+            return null;
+        }
+
+        $status = $apiResponse->getStatusCode();
+        $body = $apiResponse->getBody()->__toString();
+
+        $apiData = null;
+        if ($body !== '') {
+            try {
+                $apiData = \json_decode($apiResponse->getBody()->__toString());
+            } catch (\ValueError $e) {
+                error_log(__METHOD__ . " Json:" . $e->getMessage() . "; status: $status, body: $body");
+                return null;
+            }
+            if (json_last_error() !== \JSON_ERROR_NONE) {
+                $this->lastError = json_last_error_msg();
+                error_log(__METHOD__ . " Json: $this->lastError; status: $status, body: $body");
+                return null;
+            }
+        }
+
+        if ($status >= 400) {
+            $url = $request->getUri()->__toString();
+            error_log(__METHOD__ . " Status: $url, $status, " . \json_encode($apiData));
+            return null;
+        }
+
+        return $apiData;
     }
 }

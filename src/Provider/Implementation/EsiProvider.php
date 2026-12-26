@@ -27,7 +27,7 @@ class EsiProvider implements ProviderInterface
 
     public function getGroups(int $eveCharacterId): array
     {
-        $userData = $this->apiService->getJsonData("/characters/$eveCharacterId/");
+        $userData = $this->apiService->getEsiData("/characters/$eveCharacterId/");
 
         $submitterAlliances = explode(',', (string)($_ENV['EVE_SRP_PROVIDER_ESI_SUBMITTER_ALLIANCES'] ?? ''));
         $submitterCorporations = explode(',', (string)($_ENV['EVE_SRP_PROVIDER_ESI_SUBMITTER_CORPORATIONS'] ?? ''));

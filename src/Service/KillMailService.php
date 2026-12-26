@@ -194,7 +194,7 @@ class KillMailService
         }
 
         $esiLink = $this->apiService->getEsiKillPath($request->getId(), (string) $request->getEsiHash());
-        $result = $this->apiService->getJsonData($esiLink);
+        $result = $this->apiService->getEsiData($esiLink);
 
         return $result ?: $this->apiService->getLastError();
     }
@@ -272,7 +272,7 @@ class KillMailService
         $type = $this->esiTypeRepository->find($id);
 
         if ($type === null) {
-            $data = $this->apiService->getJsonData("/universe/types/$id");
+            $data = $this->apiService->getEsiData("/universe/types/$id");
             if ($data) {
                 $type = new EsiType();
                 $type->setId($id)->setName($data->name);
