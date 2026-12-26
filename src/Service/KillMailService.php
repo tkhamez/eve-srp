@@ -8,7 +8,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use EveSrp\Model\EsiType;
 use EveSrp\Model\Request;
 use EveSrp\Repository\EsiTypeRepository;
-use EveSrp\Settings;
 
 class KillMailService
 {
@@ -38,8 +37,6 @@ class KillMailService
     private const BOOSTER_BAY = 'Booster Hold';
     private const SUBSYSTEM_BAY = 'Subsystem Hold';
     private const FRIGATE_ESCAPE_BAY = 'Frigate escape bay Hangar';
-
-    private string $esiBaseUrl;
 
     private array $slotGroups = [
         // see invFlags.yaml from SDE https://developers.eveonline.com/resource/resources
@@ -171,13 +168,10 @@ class KillMailService
     ];
 
     public function __construct(
-        private ApiService $apiService,
-        private EsiTypeRepository $esiTypeRepository,
-        private EntityManagerInterface $entityManager,
-        Settings $settings,
-    ) {
-        $this->esiBaseUrl = $settings['URLs']['esi'];
-    }
+        private readonly ApiService $apiService,
+        private readonly EsiTypeRepository $esiTypeRepository,
+        private readonly EntityManagerInterface $entityManager,
+    ) {}
 
     /**
      * Get missing ESI hash from zKillboard.
@@ -199,7 +193,7 @@ class KillMailService
             return 'Missing ESI link.';
         }
 
-        $esiLink = $this->apiService->getEsiKillUrl($request->getId(), (string)$request->getEsiHash());
+        $esiLink = $this->apiService->getEsiKillPath($request->getId(), (string) $request->getEsiHash());
         $result = $this->apiService->getJsonData($esiLink);
 
         return $result ?: $this->apiService->getLastError();
@@ -278,7 +272,7 @@ class KillMailService
         $type = $this->esiTypeRepository->find($id);
 
         if ($type === null) {
-            $data = $this->apiService->getJsonData("$this->esiBaseUrl/universe/types/$id");
+            $data = $this->apiService->getJsonData("/universe/types/$id");
             if ($data) {
                 $type = new EsiType();
                 $type->setId($id)->setName($data->name);

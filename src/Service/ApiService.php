@@ -44,13 +44,14 @@ class ApiService
      *
      * All ESI requests are made with this method.
      *
-     * @param string $url Full URL or path only for ESI requests.
+     * @param string $url Full URL or path only (starting with a slash or without) for ESI requests.
      */
     public function getJsonData(string $url): array|\stdClass|null
     {
         $this->lastError = '';
 
         if (!str_starts_with($url, 'http')) {
+            $url = ltrim($url, '/');
             $request = $this->requestFactory->createRequest('GET', "$this->esiBaseUrl/$url");
             $request = $request->withHeader('X-Compatibility-Date', $this->esiCompatibilityDate);
             $request = $request->withHeader('User-Agent', $this->esiUserAgent);
@@ -83,7 +84,7 @@ class ApiService
      * @param string $url e.g. https://zkillboard.com/kill/82474608/
      * @return string|null
      */
-    public function getEsiUrlFromZKillboardUrl(string $url): ?string
+    public function getEsiPathFromZKillboardUrl(string $url): ?string
     {
         $urlParts = explode('/', rtrim($url, '/'));
         $killId = end($urlParts);
@@ -92,15 +93,14 @@ class ApiService
             return null;
         }
 
-        $hash = $this->getEsiHashFromZKillboard((int)$killId);
+        $hash = $this->getEsiHashFromZKillboard((int) $killId);
 
-        return $this->getEsiKillUrl((int)$killId, (string)$hash);
+        return $this->getEsiKillPath((int) $killId, (string) $hash);
     }
 
-    public function getHashFromEsiUrl(string $esiUrl): ?string
+    public function getHashFromEsiPath(string $esiUrl): ?string
     {
-        $temp = str_replace($this->esiBaseUrl, '', $esiUrl);
-        $parts = explode('/', $temp);
+        $parts = explode('/', $esiUrl);
         if (($parts[1] ?? null) === self::URL_PART_KILL_MAILS) {
             return $parts[3] ?? null;
         }
@@ -120,7 +120,7 @@ class ApiService
         return $killboardData[0]->zkb->hash;
     }
 
-    public function getKillMailEsiUrlWithoutVersion(string $esiUrl): string
+    public function getKillMailEsiPathWithoutVersion(string $esiUrl): string
     {
         $temp = str_replace($this->esiBaseUrl, '', $esiUrl);
         $parts = explode('/', $temp);
@@ -128,23 +128,23 @@ class ApiService
             // Old URL with a version, remove it.
             unset($parts[1]);
         }
-        return $this->esiBaseUrl . implode('/', $parts);
+        // no slash at the beginning, the first element of $parts is empty
+        return implode('/', $parts);
     }
 
-    public function getKillIdFromEsiUrl(string $esiUrl): int
+    public function getKillIdFromEsiPath(string $esiPath): int
     {
-        $temp = str_replace($this->esiBaseUrl, '', $esiUrl);
-        $parts = explode('/', $temp);
+        $parts = explode('/', $esiPath);
         if (($parts[1] ?? null) === self::URL_PART_KILL_MAILS) {
             return (int) ($parts[2] ?? 0);
         }
         return 0;
     }
 
-    public function getEsiKillUrl(int $killId, string $hash): string
+    public function getEsiKillPath(int $killId, string $hash): string
     {
         if ($hash) {
-            return "{$this->getEsiKillUrlBase()}$killId/$hash/";
+            return '/' . self::URL_PART_KILL_MAILS . "/$killId/$hash/";
         }
         return '';
     }
@@ -160,10 +160,5 @@ class ApiService
             return "$this->killboardBaseUrl/kill/$killId/";
         }
         return '';
-    }
-
-    private function getEsiKillUrlBase(): string
-    {
-        return "$this->esiBaseUrl/" . self::URL_PART_KILL_MAILS . "/";
     }
 }

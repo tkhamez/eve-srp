@@ -7,7 +7,6 @@ namespace EveSrp\Provider\Implementation;
 use EveSrp\Provider\ProviderInterface;
 use EveSrp\Provider\Data\Account;
 use EveSrp\Service\ApiService;
-use EveSrp\Settings;
 
 /**
  * A very simple group and character provider.
@@ -18,12 +17,8 @@ use EveSrp\Settings;
  */
 class EsiProvider implements ProviderInterface
 {
-    private string $esiBaseUrl;
-
-    public function __construct(private readonly ApiService $apiService, Settings $settings)
-    {
-        $this->esiBaseUrl = $settings['URLs']['esi'];
-    }
+    public function __construct(private readonly ApiService $apiService)
+    {}
 
     public function getAccount(int $eveCharacterId): ?Account
     {
@@ -32,7 +27,7 @@ class EsiProvider implements ProviderInterface
 
     public function getGroups(int $eveCharacterId): array
     {
-        $userData = $this->apiService->getJsonData("$this->esiBaseUrl/characters/$eveCharacterId/");
+        $userData = $this->apiService->getJsonData("/characters/$eveCharacterId/");
 
         $submitterAlliances = explode(',', (string)($_ENV['EVE_SRP_PROVIDER_ESI_SUBMITTER_ALLIANCES'] ?? ''));
         $submitterCorporations = explode(',', (string)($_ENV['EVE_SRP_PROVIDER_ESI_SUBMITTER_CORPORATIONS'] ?? ''));

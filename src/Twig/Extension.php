@@ -10,17 +10,22 @@ use EveSrp\Model\Request;
 use EveSrp\Service\ApiService;
 use EveSrp\Service\RequestService;
 use EveSrp\Service\UserService;
+use EveSrp\Settings;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
 class Extension extends AbstractExtension
 {
+    private string $esiBaseUrl;
+
     public function __construct(
-        private UserService $userService,
-        private FlashMessage $flashMessage,
-        private RequestService $requestService,
-        private ApiService $apiService,
+        private readonly UserService $userService,
+        private readonly FlashMessage $flashMessage,
+        private readonly RequestService $requestService,
+        private readonly ApiService $apiService,
+        Settings $settings,
     ) {
+        $this->esiBaseUrl = $settings['URLs']['esi'];
     }
 
     public function getFunctions(): array
@@ -120,7 +125,8 @@ class Extension extends AbstractExtension
 
     public function esiUrl(Request $request): string
     {
-        return $this->apiService->getEsiKillUrl($request->getId(), (string)$request->getEsiHash());
+        return $this->esiBaseUrl
+            . $this->apiService->getEsiKillPath($request->getId(), (string)$request->getEsiHash());
     }
 
     public function getMainIfDifferent(int $characterId): string
