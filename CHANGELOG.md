@@ -12,6 +12,8 @@
 - Docker image: 
   - updated from PHP 8.2 to 8.5
   - adjusted security related headers
+- The `@selectize/selectize` multi-select widget has been replaced by `tom-select`.
+- Updated libraries
 
 ## 1.7.0
 
