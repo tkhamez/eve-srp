@@ -1,12 +1,14 @@
 # Changelog
 
-## next
+## 1.8.0
 
-yyyy-mm-dd
+2026-12-26
 
 - Improved accessibility
 - Dropped support of MariaDB 10.5, minimum required version is now 10.6 or MySQL 8.0
 - Compatibility with PHP 8.6
+- Switched to ESI compatibility date 2026-11-19
+- Switched removed ESI endpoints to the new SDK
 - Docker image: 
   - updated from PHP 8.2 to 8.5
   - adjusted security related headers
