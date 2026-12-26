@@ -5,7 +5,6 @@
 yyyy-mm-dd
 
 - Improved accessibility
-- Dropped support for PHP 8.1, minimum required version is now 8.2.0.
 - Dropped support of MariaDB 10.5, minimum required version is now 10.6 or MySQL 8.0
 - Compatibility with PHP 8.6
 - Docker image: 
