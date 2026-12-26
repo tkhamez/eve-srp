@@ -20,6 +20,8 @@ class ApiService
 
     private string $esiBaseUrl;
 
+    private string $eveSdkBaseUrl;
+
     private string $killboardBaseUrl;
 
     private mixed $esiUserAgent;
@@ -32,9 +34,17 @@ class ApiService
         Settings $settings,
     ) {
         $this->esiBaseUrl = $settings['URLs']['esi'];
+        $this->eveSdkBaseUrl = $settings['URLs']['eveSdk'];
         $this->killboardBaseUrl = $settings['URLs']['zkillboard'];
         $this->esiUserAgent = $settings['HTTP_USER_AGENT'];
         $this->esiCompatibilityDate = $settings['ESI']['compatibility_date'];
+    }
+
+    public function getEveSdkData(string $path): array|\stdClass|null
+    {
+        $path = ltrim($path, '/');
+        $request = $this->requestFactory->createRequest('GET', "$this->eveSdkBaseUrl/$path");
+        return $this->sendRequest($request, 1);
     }
 
     public function getEsiData(string $path): array|\stdClass|null

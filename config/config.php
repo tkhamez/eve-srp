@@ -38,6 +38,7 @@ return [
     'URLs' => [
         'zkillboard' => $_ENV['EVE_SRP_ZKILLBOARD_URL'] ?? 'https://zkillboard.com',
         'esi'        => 'https://esi.evetech.net', // No slash at the end or things will break!
+        'eveSdk'     => 'https://sde.evetech.net/tranquility/latest', // no slash at the end
         'dotlan'     => 'https://evemaps.dotlan.net',
         'nakamura'   => 'https://time.nakamura-labs.com',
         'evewho'     => 'https://evewho.com',
