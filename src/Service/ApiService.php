@@ -156,6 +156,7 @@ class ApiService
             return null;
         }
 
+        $url = $request->getUri()->__toString();
         $status = $apiResponse->getStatusCode();
         $body = $apiResponse->getBody()->__toString();
 
@@ -164,18 +165,17 @@ class ApiService
             try {
                 $apiData = \json_decode($apiResponse->getBody()->__toString());
             } catch (\ValueError $e) {
-                error_log(__METHOD__ . " Json:" . $e->getMessage() . "; status: $status, body: $body");
+                error_log(__METHOD__ . " Json:" . $e->getMessage() . "; $url, $status, $body");
                 return null;
             }
             if (json_last_error() !== \JSON_ERROR_NONE) {
                 $this->lastError = json_last_error_msg();
-                error_log(__METHOD__ . " Json: $this->lastError; status: $status, body: $body");
+                error_log(__METHOD__ . " Json: $this->lastError; $url, $status, $body");
                 return null;
             }
         }
 
         if ($status >= 400) {
-            $url = $request->getUri()->__toString();
             error_log(__METHOD__ . " Status: $url, $status, " . \json_encode($apiData));
             return null;
         }
