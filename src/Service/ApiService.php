@@ -40,6 +40,9 @@ class ApiService
         $this->esiCompatibilityDate = $settings['ESI']['compatibility_date'];
     }
 
+    /**
+     * All requests to the SDE are made with this method.
+     */
     public function getEveSdeData(string $path): array|\stdClass|null
     {
         $path = ltrim($path, '/');
@@ -47,6 +50,9 @@ class ApiService
         return $this->sendRequest($request, 1);
     }
 
+    /**
+     * All ESI requests are made with this method.
+     */
     public function getEsiData(string $path): array|\stdClass|null
     {
         $path = ltrim($path, '/');
@@ -59,9 +65,7 @@ class ApiService
     /**
      * Makes an HTTP request and returns the decoded JSON response.
      *
-     * All ESI requests are made with this method.
-     *
-     * @param string $url Full URL or path only (starting with a slash or without) for ESI requests.
+     * Do not use for ESI or SDE.
      */
     public function getJsonData(string $url): array|\stdClass|null
     {
