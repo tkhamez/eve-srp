@@ -7,8 +7,9 @@
 - Improved accessibility
 - Dropped support of MariaDB 10.5, minimum required version is now 10.11 or MySQL 8.0
 - Compatibility with PHP 8.6
-- Switched to ESI compatibility date 2026-11-19
-- Switched removed ESI endpoints to the new SDK
+- Switched to ESI compatibility date 
+  [2026-11-19](https://developers.eveonline.com/api-explorer?compatibility_date=2026-11-19)
+- Switched removed ESI endpoints to the new [SDE](https://developers.eveonline.com/docs/services/static-data/)
 - Docker image: 
   - updated from PHP 8.2 to 8.5
   - adjusted security related headers

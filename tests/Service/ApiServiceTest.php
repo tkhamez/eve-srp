@@ -12,7 +12,7 @@ use Slim\Psr7\Factory\RequestFactory;
 
 class ApiServiceTest extends TestCase
 {
-    public function testGetEveSdkDataFollowsRedirect(): void
+    public function testGetEveSdeDataFollowsRedirect(): void
     {
         $requests = [];
         $service = $this->createService([
@@ -24,7 +24,7 @@ class ApiServiceTest extends TestCase
             new Response(200, [], '{"name":"Test type"}'),
         ], $requests);
 
-        $result = $service->getEveSdkData('/types/52694.json');
+        $result = $service->getEveSdeData('/types/52694.json');
 
         self::assertIsObject($result);
         self::assertSame('Test type', $result->name);
@@ -66,7 +66,7 @@ class ApiServiceTest extends TestCase
         return new ApiService($httpClient, new RequestFactory(), new Settings([
             'URLs' => [
                 'esi' => 'https://esi.evetech.net',
-                'eveSdk' => 'https://sde.evetech.net/tranquility/latest',
+                'eveSde' => 'https://sde.evetech.net/tranquility/latest',
                 'zkillboard' => '',
             ],
             'HTTP_USER_AGENT' => 'phpunit',

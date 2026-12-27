@@ -174,19 +174,19 @@ class SubmitController
             return false;
         }
 
-        $shipData = $this->apiService->getEveSdkData(
+        $shipData = $this->apiService->getEveSdeData(
             "/types/{$killMailData->victim->ship_type_id}.json"
         );
         if ($shipData === null) {
-            $this->flashMessage->addMessage("API error (SDK ship type).", FlashMessage::TYPE_WARNING);
+            $this->flashMessage->addMessage("API error (SDE ship type).", FlashMessage::TYPE_WARNING);
             return false;
         }
 
-        $systemData = $this->apiService->getEveSdkData(
+        $systemData = $this->apiService->getEveSdeData(
             "/mapSolarSystems/$killMailData->solar_system_id.json"
         );
         if ($systemData === null) {
-            $this->flashMessage->addMessage("API error (SDK solar system).", FlashMessage::TYPE_WARNING);
+            $this->flashMessage->addMessage("API error (SDE solar system).", FlashMessage::TYPE_WARNING);
             return false;
         }
 

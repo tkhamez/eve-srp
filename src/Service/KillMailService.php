@@ -272,7 +272,7 @@ class KillMailService
         $type = $this->esiTypeRepository->find($id);
 
         if ($type === null) {
-            $data = $this->apiService->getEveSdkData("/types/$id.json");
+            $data = $this->apiService->getEveSdeData("/types/$id.json");
             if ($data) {
                 $type = new EsiType();
                 $type->setId($id)->setName($data->name->en);
